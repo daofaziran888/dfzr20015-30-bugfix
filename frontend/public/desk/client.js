@@ -43,9 +43,9 @@ export function action(element, event, fn) {
 }
 export function list(items, render, empty) {
   const nodes = items.map((item) => {
-    const article = document.createElement("article");
-    render(article, item);
-    return article;
+    // render 负责填充并返回节点；返回空时退回一个空 article
+    const node = render(item) || document.createElement("article");
+    return node;
   });
   $("items").replaceChildren(...(nodes.length ? nodes : [empty]));
 }
